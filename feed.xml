@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Writing | Adrián Barrera</title>
+    <link>https://adrian.uy/blog.html</link>
+    <description>Articles by Adrián Barrera on software, independent film and public life in Uruguay, in English and Spanish.</description>
+    <item>
+      <title>Building Projects of Humanity: What I Learned as a Co-Founder</title>
+      <link>https://adrian.uy/posts/projects-of-humanity.html</link>
+      <guid>https://adrian.uy/posts/projects-of-humanity.html</guid>
+      <description>Projects of Humanity — What I learned as a co-founder.</description>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>SUCIVE: el acuerdo político que lo creó y lo sostiene</title>
+      <link>https://adrian.uy/posts/sucive-control-politico.html</link>
+      <guid>https://adrian.uy/posts/sucive-control-politico.html</guid>
+      <description>El papel del Frente Amplio, el Partido Nacional y el Congreso de Intendentes en la creación y continuidad del SUCIVE.</description>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hélices: From an Idea to a Documentary</title>
+      <link>https://adrian.uy/posts/helices.html</link>
+      <guid>https://adrian.uy/posts/helices.html</guid>
+      <description>A personal project post about Hélices, the documentary on the 1971 Kibón helicopter tragedy, from the original idea to the realization of the film years later.</description>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bluesky Handles and Identity Automation</title>
+      <link>https://adrian.uy/posts/bluesky-handles.html</link>
+      <guid>https://adrian.uy/posts/bluesky-handles.html</guid>
+      <description>A technical project post about automating Bluesky handle verification and profile redirects with AWS Lambda, Route 53, API Gateway and CloudFront.</description>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Bluesky Custom Feeds</title>
+      <link>https://adrian.uy/posts/bluesky-feeds.html</link>
+      <guid>https://adrian.uy/posts/bluesky-feeds.html</guid>
+      <description>A technical project post about designing and operating Bluesky custom feeds using AT Protocol, Jetstream, Node.js, Docker, MongoDB, GitHub Actions and DigitalOcean.</description>
+      <pubDate>Mon, 15 Sep 2025 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

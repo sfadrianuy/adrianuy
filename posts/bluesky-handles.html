@@ -36,21 +36,25 @@
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": [
+        "BlogPosting",
+        "TechArticle"
+    ],
     "@id": "https://adrian.uy/posts/bluesky-handles.html#article",
     "url": "https://adrian.uy/posts/bluesky-handles.html",
     "headline": "Bluesky Handles and Identity Automation",
     "description": "A technical project post about automating Bluesky handle verification and profile redirects with AWS Lambda, Route 53, API Gateway and CloudFront.",
     "author": {
-        "@id": "https://adrian.uy/#person"
+        "@type": "Person",
+        "@id": "https://adrian.uy/#person",
+        "name": "Adrián Barrera",
+        "url": "https://adrian.uy/"
     },
     "publisher": {
         "@id": "https://adrian.uy/#website"
     },
-    "mainEntityOfPage": {
-        "@id": "https://adrian.uy/posts/bluesky-handles.html#webpage"
-    },
-    "image": "https://adrian.uy/img/adrian.jpg",
+    "mainEntityOfPage": "https://adrian.uy/posts/bluesky-handles.html",
+    "image": "https://adrian.uy/img/social/bluesky-handles.png",
     "keywords": [
         "Bluesky",
         "AT Protocol",
@@ -65,7 +69,9 @@
     "isPartOf": {
         "@id": "https://adrian.uy/#website"
     },
-    "inLanguage": "en"
+    "inLanguage": "en",
+    "datePublished": "2025-10-01",
+    "dateModified": "2026-12-28"
 }
 </script>
 
@@ -105,6 +111,7 @@
 <meta name="twitter:image:alt" content="Bluesky handles — Identity automation with AWS.">
 <link rel="stylesheet" href="/coast.css">
 <script src="/coast.js" defer></script>
+<link rel="alternate" type="application/rss+xml" title="Adrián Barrera — Writing" href="/feed.xml">
 </head>
 <body class="reader">
 <a class="skip" href="#main">Skip to content</a>
@@ -114,7 +121,7 @@
     <section class="article-hero" aria-labelledby="article-title">
         <div>
             <p class="eyebrow">Project Post · AT Protocol</p>
-            <h1 id="article-title">Bluesky Handles and Identity Automation</h1>
+            <h1 id="article-title">Bluesky Handles and Identity Automation</h1><div class="byline"><a href="/cv.html" rel="author">Adrián Barrera</a> · <time datetime="2025-10-01">2025-10-01</time> · Updated <time datetime="2026-12-28">2026-12-28</time></div>
             <p class="article-summary">A practical exploration of decentralized identity in Bluesky: DNS verification, community domains, branded profile redirects, and the serverless architecture behind them.</p>
         </div>
 
@@ -283,7 +290,7 @@
             <a class="back-link" href="/">← Back to home</a>
         </article>
     </div>
-</main>
+<section class="block"><div class="section-title"><h2>Related posts</h2><a href="/blog.html">All posts →</a></div><a class="row" href="/posts/bluesky-feeds.html"><span class="micro">EN</span><span>Bluesky Custom Feeds</span><span></span><span aria-hidden="true">→</span></a><a class="row" href="/posts/projects-of-humanity.html"><span class="micro">EN</span><span>Building Projects of Humanity: What I Learned as a Co-Founder</span><span></span><span aria-hidden="true">→</span></a></section></main>
 <footer class="wrap" id="contact"><div><span class="micro">Contact</span><a class="email" href="mailto:salesforceadrian@gmail.com">salesforceadrian@gmail.com</a></div><div class="social"><a href="https://linkedin.com/in/adrian-barrera">LinkedIn ↗</a><a href="https://github.com/djpeluca">GitHub ↗</a><a href="https://www.imdb.com/name/nm6859625/">IMDb ↗</a></div></footer>
 </body>
 </html>
