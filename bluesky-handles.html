@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluesky Handles and Identity Automation - Adrián Barrera</title>
+<meta name="description" content="A technical project post by Adrián Barrera about automating Bluesky handle verification and profile redirects with AWS Lambda, Route 53, API Gateway and CloudFront.">
+<meta name="author" content="Adrián Barrera">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adrian.uy/posts/bluesky-handles.html">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0SJHEYQ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4S0SJHEYQ0');
+</script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://adrian.uy/posts/bluesky-handles.html#article",
+    "url": "https://adrian.uy/posts/bluesky-handles.html",
+    "headline": "Bluesky Handles and Identity Automation",
+    "description": "A technical project post about automating Bluesky handle verification and profile redirects with AWS Lambda, Route 53, API Gateway and CloudFront.",
+    "author": {
+        "@id": "https://adrian.uy/#person"
+    },
+    "publisher": {
+        "@id": "https://adrian.uy/#website"
+    },
+    "mainEntityOfPage": {
+        "@id": "https://adrian.uy/posts/bluesky-handles.html#webpage"
+    },
+    "image": "https://adrian.uy/img/adrian.jpg",
+    "keywords": [
+        "Bluesky",
+        "AT Protocol",
+        "Custom Handles",
+        "DNS TXT Records",
+        "Route 53",
+        "AWS Lambda",
+        "API Gateway",
+        "CloudFront",
+        "Decentralized Identity"
+    ],
+    "isPartOf": {
+        "@id": "https://adrian.uy/#website"
+    },
+    "inLanguage": "en"
+}
+</script>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://adrian.uy/posts/bluesky-handles.html#webpage",
+    "url": "https://adrian.uy/posts/bluesky-handles.html",
+    "name": "Bluesky Handles and Identity Automation - Adrián Barrera",
+    "isPartOf": {
+        "@id": "https://adrian.uy/#website"
+    },
+    "about": {
+        "@id": "https://adrian.uy/#person"
+    },
+    "mainEntity": {
+        "@id": "https://adrian.uy/posts/bluesky-handles.html#article"
+    },
+    "inLanguage": "en"
+}
+</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bluesky Handles and Identity Automation - Adrián Barrera">
+<meta property="og:description" content="A technical project post about AT Protocol handle verification, DNS TXT automation, branded Bluesky profile redirects and serverless AWS architecture.">
+<meta property="og:url" content="https://adrian.uy/posts/bluesky-handles.html">
+<meta property="og:image" content="https://adrian.uy/img/social/bluesky-handles.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bluesky handles — Identity automation with AWS.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bluesky Handles and Identity Automation - Adrián Barrera">
+<meta name="twitter:description" content="A technical project post about AT Protocol handle verification, DNS TXT automation, branded Bluesky profile redirects and serverless AWS architecture.">
+<meta name="twitter:url" content="https://adrian.uy/posts/bluesky-handles.html">
+<meta name="twitter:image" content="https://adrian.uy/img/social/bluesky-handles.png">
+<meta name="twitter:image:alt" content="Bluesky handles — Identity automation with AWS.">
+<link rel="stylesheet" href="/coast.css">
+<script src="/coast.js" defer></script>
+</head>
+<body class="reader">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap"><a class="brand" href="/"><svg aria-hidden="true" height="36" viewbox="0 0 44 40" width="40"><path d="M2 21a20 20 0 0 1 40 0Z" fill="#ed502c"></path><path d="M1 27q7 3 14 0t14 0t14 0M4 34q5 2 11 0t14 0t11 0" fill="none" stroke="currentColor" stroke-width="3"></path></svg>adrian.uy</a><nav><a href="/#projects">Work</a><a href="/#writing">Writing</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+<button aria-label="Dark mode" aria-pressed="false" class="theme" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"></path></svg></button></header>
+<main id="main" class="wrap">
+    <section class="article-hero" aria-labelledby="article-title">
+        <div>
+            <p class="eyebrow">Project Post · AT Protocol</p>
+            <h1 id="article-title">Bluesky Handles and Identity Automation</h1>
+            <p class="article-summary">A practical exploration of decentralized identity in Bluesky: DNS verification, community domains, branded profile redirects, and the serverless architecture behind them.</p>
+        </div>
+
+        <aside class="meta-card" aria-label="Post metadata">
+            <dl>
+                <div>
+                    <dt>Stack</dt>
+                    <dd>AWS Lambda · Route 53</dd>
+                </div>
+                <div>
+                    <dt>Protocol</dt>
+                    <dd>AT Protocol · DNS TXT</dd>
+                </div>
+                <div>
+                    <dt>Delivery</dt>
+                    <dd>API Gateway · CloudFront</dd>
+                </div>
+            </dl>
+        </aside>
+    </section>
+
+    <div class="content-grid">
+        <aside class="toc" aria-label="Table of contents">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#context">Context</a></li>
+                <li><a href="#focus">Project Focus</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#redirects">Profile Redirects</a></li>
+                <li><a href="#redirect-architecture">Redirect Architecture</a></li>
+                <li><a href="#takeaways">Takeaways</a></li>
+                <li><a href="#links">Links</a></li>
+            </ul>
+        </aside>
+
+        <article class="article-content">
+            <section id="context" class="content-card">
+                <h2>Context</h2>
+                <p><strong>Bluesky handles</strong> are one of the most useful parts of the AT Protocol identity model. A domain can become a user handle, and the domain owner can prove ownership by publishing a DNS TXT record that points to the user's DID.</p>
+                <p>That model is powerful, but managing verification manually becomes repetitive when a community domain supports many users. This project explores how small serverless components can make that workflow easier to operate.</p>
+                <p>The work includes two related systems: automated DNS TXT updates for handle verification, and branded subdomain redirects that point people to the matching Bluesky profile.</p>
+            </section>
+
+            <section id="focus" class="content-card">
+                <h2>Project Focus</h2>
+                <ul>
+                    <li><strong>Identity automation:</strong> Reduce manual DNS work for AT Protocol handle verification.</li>
+                    <li><strong>Community domains:</strong> Support handles under domains such as <code>bsky.ar</code> and profile redirects under <code>bsky.uy</code>.</li>
+                    <li><strong>Serverless design:</strong> Use AWS Lambda, API Gateway and Route 53 instead of a dedicated backend server.</li>
+                    <li><strong>Operational safety:</strong> Keep permissions narrow, validate inputs, and use CloudWatch for logs and debugging.</li>
+                    <li><strong>User experience:</strong> Make Bluesky identities easier to share through short, branded links.</li>
+                </ul>
+            </section>
+
+            <section id="architecture" class="content-card">
+                <h2>DNS Update Architecture</h2>
+                <p>The DNS update workflow is intentionally small. API Gateway receives the request, Lambda validates and processes it, and Route 53 stores the TXT record required by the AT Protocol identity flow.</p>
+                <p>The endpoint receives JSON input with a subdomain and DID, then creates a TXT record such as <code>_atproto.example.bsky.ar</code>. This allows a Bluesky user under the community domain to complete handle verification without manual DNS edits.</p>
+
+                <pre><code>{
+  "subdomain": "example",
+  "did": "did:example:123456789abcdef"
+}</code></pre>
+
+                <div class="diagram" aria-label="DNS update architecture diagram">
+                    <svg width="900" height="260" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dns-title dns-description">
+                        <title id="dns-title">Bluesky DNS update workflow</title>
+                        <desc id="dns-description">API Gateway sends a DNS verification request to Lambda. Lambda writes the corresponding TXT record to Route 53.</desc>
+                        <rect width="900" height="260" fill="#f9f9f9" rx="10" ry="10"/>
+                        <text x="20" y="35" font-size="18" font-family="Arial" fill="#333">Bluesky DNS Update Workflow</text>
+                        <rect x="40" y="60" width="820" height="150" fill="#e3f2fd" rx="10"/>
+                        <text x="55" y="82" font-family="Arial" font-size="12" fill="#0288d1">DNS Update Workflow</text>
+                        <rect x="95" y="110" width="170" height="64" fill="#0288d1" stroke="#000" stroke-width="1" rx="8"/>
+                        <text x="180" y="137" font-size="13" font-family="Arial" text-anchor="middle" fill="#fff">API Gateway</text>
+                        <text x="180" y="154" font-size="11" font-family="Arial" text-anchor="middle" fill="#fff">POST /update-dns</text>
+                        <rect x="365" y="110" width="170" height="64" fill="#6a1b9a" stroke="#000" stroke-width="1" rx="8"/>
+                        <text x="450" y="137" font-size="13" font-family="Arial" text-anchor="middle" fill="#fff">AWS Lambda</text>
+                        <text x="450" y="154" font-size="11" font-family="Arial" text-anchor="middle" fill="#fff">DNS TXT Update</text>
+                        <circle cx="720" cy="142" r="42" fill="#f9a825" stroke="#000" stroke-width="1"/>
+                        <text x="720" y="147" font-size="13" font-family="Arial" text-anchor="middle" fill="#000">Route 53</text>
+                        <defs>
+                            <marker id="dns-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <polygon points="0 0, 8 4, 0 8" fill="#333"/>
+                            </marker>
+                        </defs>
+                        <path d="M265,142 C310,142 340,142 365,142" stroke="#333" stroke-width="2" fill="transparent" marker-end="url(#dns-arrowhead)"/>
+                        <path d="M535,142 C595,142 650,142 678,142" stroke="#333" stroke-width="2" fill="transparent" marker-end="url(#dns-arrowhead)"/>
+                    </svg>
+                </div>
+            </section>
+
+            <section id="redirects" class="content-card">
+                <h2>Redirecting Subdomains to Profiles</h2>
+                <p>The second system focuses on user-facing identity links. Instead of sharing a long Bluesky profile URL, a branded subdomain can redirect directly to the matching profile.</p>
+                <p>For example, <code>adrian.bsky.uy</code> redirects directly to
+                <a href="https://bsky.app/profile/adrian.bsky.uy" target="_blank" rel="noopener noreferrer">the corresponding Bluesky profile</a>.
+                The same pattern can work for any supported subdomain.</p>
+                <p>This creates a more memorable identity layer while keeping Bluesky as the destination profile system.</p>
+
+                <h3>Simplified redirect logic</h3>
+                <pre><code>function handler(event) {
+  const host = event.request.headers.host.value;
+  const subdomain = host.split('.')[0];
+
+  if (subdomain !== 'www') {
+    return {
+      statusCode: 302,
+      headers: {
+        location: { value: `https://bsky.app/profile/${subdomain}.bsky.uy` }
+      }
+    };
+  }
+
+  return event.request;
+}</code></pre>
+            </section>
+
+            <section id="redirect-architecture" class="content-card">
+                <h2>Redirect Architecture</h2>
+                <p>The redirect workflow keeps request handling lightweight. A browser requests the branded subdomain, the edge/serverless function derives the target handle, and the user is redirected to the corresponding Bluesky profile.</p>
+
+                <div class="diagram" aria-label="Redirect workflow diagram">
+                    <svg width="900" height="260" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="redirect-title redirect-description">
+                        <title id="redirect-title">Bluesky profile redirect workflow</title>
+                        <desc id="redirect-description">A browser request goes to a redirect function, which sends the user to the matching Bluesky profile.</desc>
+                        <rect width="900" height="260" fill="#f9f9f9" rx="10" ry="10"/>
+                        <text x="20" y="35" font-size="18" font-family="Arial" fill="#333">Bluesky Redirect Workflow</text>
+                        <rect x="40" y="60" width="820" height="150" fill="#e8f5e9" rx="10"/>
+                        <text x="55" y="82" font-family="Arial" font-size="12" fill="#43a047">Redirect Workflow</text>
+                        <rect x="95" y="110" width="170" height="64" fill="#0288d1" stroke="#000" stroke-width="1" rx="8"/>
+                        <text x="180" y="148" font-size="13" font-family="Arial" text-anchor="middle" fill="#fff">Browser</text>
+                        <rect x="365" y="110" width="190" height="64" fill="#43a047" stroke="#000" stroke-width="1" rx="8"/>
+                        <text x="460" y="137" font-size="13" font-family="Arial" text-anchor="middle" fill="#fff">Redirect Function</text>
+                        <text x="460" y="154" font-size="11" font-family="Arial" text-anchor="middle" fill="#fff">Build profile URL</text>
+                        <rect x="660" y="110" width="170" height="64" fill="#1185fe" stroke="#000" stroke-width="1" rx="8"/>
+                        <text x="745" y="137" font-size="13" font-family="Arial" text-anchor="middle" fill="#fff">Bluesky</text>
+                        <text x="745" y="154" font-size="11" font-family="Arial" text-anchor="middle" fill="#fff">Profile Page</text>
+                        <defs>
+                            <marker id="redirect-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                                <polygon points="0 0, 8 4, 0 8" fill="#333"/>
+                            </marker>
+                        </defs>
+                        <path d="M265,142 C310,142 340,142 365,142" stroke="#333" stroke-width="2" fill="transparent" marker-end="url(#redirect-arrowhead)"/>
+                        <path d="M555,142 C600,142 635,142 660,142" stroke="#333" stroke-width="2" fill="transparent" marker-end="url(#redirect-arrowhead)"/>
+                    </svg>
+                </div>
+            </section>
+
+            <section id="takeaways" class="content-card">
+                <h2>Takeaways</h2>
+                <p>These projects highlight the developer-first nature of Bluesky and the AT Protocol. With a small set of AWS primitives, it is possible to automate handle verification, support community domains and provide branded, human-readable identity links.</p>
+                <p>The interesting part is how little infrastructure is needed to make these identities practical. DNS provides the verification layer, Bluesky provides the identity and profile system, and a few serverless components connect the two. The result is a setup that can be reused across a community domain without requiring every user to understand how the underlying pieces work.</p>
+            </section>
+
+            <section id="links" class="content-card">
+                <h2>Links</h2>
+                <h3>Community domains</h3>
+                <ul class="link-list">
+                    <li><a href="https://bsky.uy" target="_blank" rel="noopener noreferrer">bsky.uy community domain</a></li>
+                    <li><a href="https://bsky.ar" target="_blank" rel="noopener noreferrer">bsky.ar community domain</a></li>
+                    <li><a href="https://bsky.app/profile/adrian.bsky.uy" target="_blank" rel="noopener noreferrer">Adrián on Bluesky</a></li>
+                    <li><a href="/posts/bluesky-feeds.html">Related post: Bluesky Custom Feeds</a></li>
+                </ul>
+            </section>
+
+            <a class="back-link" href="/">← Back to home</a>
+        </article>
+    </div>
+</main>
+<footer class="wrap" id="contact"><div><span class="micro">Contact</span><a class="email" href="mailto:salesforceadrian@gmail.com">salesforceadrian@gmail.com</a></div><div class="social"><a href="https://linkedin.com/in/adrian-barrera">LinkedIn ↗</a><a href="https://github.com/djpeluca">GitHub ↗</a><a href="https://www.imdb.com/name/nm6859625/">IMDb ↗</a></div></footer>
+</body>
+</html>
