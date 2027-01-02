@@ -5,6 +5,13 @@
     <link>https://adrian.uy/blog.html</link>
     <description>Articles by Adrián Barrera on software, independent film and public life in Uruguay, in English and Spanish.</description>
     <item>
+      <title>Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress</title>
+      <link>https://adrian.uy/posts/flacso-resource-library.html</link>
+      <guid>https://adrian.uy/posts/flacso-resource-library.html</guid>
+      <description>How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages.</description>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Building Projects of Humanity: What I Learned as a Co-Founder</title>
       <link>https://adrian.uy/posts/projects-of-humanity.html</link>
       <guid>https://adrian.uy/posts/projects-of-humanity.html</guid>

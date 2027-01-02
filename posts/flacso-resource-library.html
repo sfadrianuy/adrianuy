@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FLACSO EIS’s WordPress archive and AI search | Adrián Barrera</title>
+<meta content="How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages." name="description"/>
+<meta content="Adrián Barrera" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://adrian.uy/posts/flacso-resource-library.html" rel="canonical"/>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-4S0SJHEYQ0"></script>
+<script>
+
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag(){dataLayer.push(arguments);}
+
+  gtag('js', new Date());
+
+
+
+  gtag('config', 'G-4S0SJHEYQ0');
+
+</script>
+<script type="application/ld+json">{
+
+  "@context": "https://schema.org",
+
+  "@type": [
+
+    "BlogPosting",
+
+    "TechArticle"
+
+  ],
+
+  "@id": "https://adrian.uy/posts/flacso-resource-library.html#article",
+
+  "url": "https://adrian.uy/posts/flacso-resource-library.html",
+
+  "headline": "Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress",
+
+  "description": "How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages.",
+
+  "author": {
+
+    "@type": "Person",
+
+    "@id": "https://adrian.uy/#person",
+
+    "name": "Adrián Barrera",
+
+    "url": "https://adrian.uy/"
+
+  },
+
+  "publisher": {
+
+    "@id": "https://adrian.uy/#website"
+
+  },
+
+  "mainEntityOfPage": "https://adrian.uy/posts/flacso-resource-library.html",
+
+  "image": "https://adrian.uy/img/social/flacso-resource-library.png",
+
+  "keywords": [
+
+    "FLACSO Argentina",
+
+    "WordPress migration",
+
+    "RAG",
+
+    "Google Cloud Run",
+
+    "Supabase",
+
+    "PDF search"
+
+  ],
+
+  "isPartOf": {
+
+    "@id": "https://adrian.uy/#website"
+
+  },
+
+  "inLanguage": "en",
+
+  "datePublished": "2027-01-02",
+
+  "dateModified": "2027-01-02"
+
+}</script>
+<script type="application/ld+json">{
+
+  "@context": "https://schema.org",
+
+  "@type": "WebPage",
+
+  "@id": "https://adrian.uy/posts/flacso-resource-library.html#webpage",
+
+  "url": "https://adrian.uy/posts/flacso-resource-library.html",
+
+  "name": "Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress",
+
+  "isPartOf": {
+
+    "@id": "https://adrian.uy/#website"
+
+  },
+
+  "about": {
+
+    "@id": "https://adrian.uy/#person"
+
+  },
+
+  "mainEntity": {
+
+    "@id": "https://adrian.uy/posts/flacso-resource-library.html#article"
+
+  },
+
+  "inLanguage": "en",
+
+  "description": "How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages."
+
+}</script>
+<meta content="article" property="og:type"/>
+<meta content="Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress" property="og:title"/>
+<meta content="How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages." property="og:description"/>
+<meta content="https://adrian.uy/posts/flacso-resource-library.html" property="og:url"/>
+<meta content="https://adrian.uy/img/social/flacso-resource-library.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="FLACSO’s resource library — AI search with WordPress and Python. A magnifying glass over a document." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress" name="twitter:title"/>
+<meta content="How I migrated FLACSO Argentina’s EIS archive with Python, rebuilt WordPress search and added a Spanish-language AI assistant that cites individual PDF pages." name="twitter:description"/>
+<meta content="https://adrian.uy/posts/flacso-resource-library.html" name="twitter:url"/>
+<meta content="https://adrian.uy/img/social/flacso-resource-library.png" name="twitter:image"/>
+<meta content="FLACSO’s resource library — AI search with WordPress and Python. A magnifying glass over a document." name="twitter:image:alt"/>
+<link href="/coast.css" rel="stylesheet"/>
+<script defer="" src="/coast.js"></script>
+<link href="/feed.xml" rel="alternate" title="Adrián Barrera — Writing" type="application/rss+xml"/>
+<meta content="2027-01-02" property="article:published_time"/><meta content="2027-01-02" property="article:modified_time"/><style>
+
+.flow{margin:2rem 0;padding:clamp(12px,3vw,28px);border:1px solid var(--rule);border-radius:12px;font:16px/1.45 var(--sans);background:color-mix(in srgb,currentColor 3%,transparent);text-align:center}
+
+.flow b,.flow small{display:block}
+
+.flow small{color:var(--sub);font-size:14px}
+
+.flow .node{padding:14px 9px;border:1px solid var(--rule);border-radius:7px;flex:1}
+
+.flow .hub{border-color:var(--flare);background:color-mix(in srgb,var(--flare) 7%,transparent)}
+
+.flow .pair{display:flex;gap:12px}
+
+.flow .arrow{padding:5px;font-size:22px;color:var(--flare)}
+
+.flow figcaption{text-align:left;font:14px/1.55 var(--sans);margin-top:18px;color:var(--sub)}
+
+.flow .lane{font:bold 12px/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;text-align:left;margin-bottom:12px}
+
+.flow .lane:not(:first-child){border-top:1px solid var(--rule);margin-top:22px;padding-top:18px}
+
+.flow .pair .node{min-width:0;overflow-wrap:anywhere}
+
+.flow .lane+.node{margin-top:0}
+
+@media(max-width:520px){.flow .pair{flex-direction:column}.flow{font-size:15px}}
+
+.eis-shot{margin:1.6rem 0 2rem}
+.eis-shot a,.eis-shot img{display:block;width:100%;height:auto}
+.eis-shot img{border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+.eis-shot a{cursor:zoom-in}
+.eis-shot figcaption{margin-top:.7rem;color:var(--sub);font: .92rem/1.5 var(--sans)}
+</style><meta property="article:author" content="https://adrian.uy/cv.html"/>
+<meta property="og:site_name" content="Adrián Barrera"/>
+</head>
+<body class="reader">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap"><a class="brand" href="/"><svg aria-hidden="true" height="36" viewBox="0 0 44 40" width="40"><path d="M2 21a20 20 0 0 1 40 0Z" fill="#ed502c"></path><path d="M1 27q7 3 14 0t14 0t14 0M4 34q5 2 11 0t14 0t11 0" fill="none" stroke="currentColor" stroke-width="3"></path></svg>adrian.uy</a><nav><a href="/#projects">Work</a><a href="/#writing">Writing</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+<button aria-label="Dark mode" aria-pressed="false" class="theme" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"></path></svg></button></header>
+<main class="wrap" id="main">
+<section aria-labelledby="article-title" class="article-hero">
+<div>
+<p class="eyebrow">FLACSO Argentina · Software architecture</p>
+<h1 id="article-title">Rebuilding FLACSO EIS’s resource library, from a hard-to-search to AI search assistant in WordPress</h1><div class="byline"><a href="/cv.html#flacso" rel="author">Adrián Barrera</a> · <time datetime="2027-01-02">2027-01-02</time> · 9 min read</div>
+<p class="article-summary">They had the resources archive but it was hard to find. I gave editors a way to keep them organized and, eventually, let readers search inside the PDFs.</p>
+</div>
+<aside aria-label="Post metadata" class="meta-card">
+<dl><div><dt>Project</dt><dd>EIS resource library</dd></div><div><dt>Stack</dt><dd>WordPress · Python · PostgreSQL</dd></div><div><dt>Search</dt><dd>Full text · Embeddings · OCR</dd></div></dl>
+</aside>
+</section>
+<div class="content-grid">
+<aside aria-label="Table of contents" class="toc">
+<strong>On this page</strong>
+<ul><li><a href="#migration">Data migration</a></li>
+<li><a href="#files">WordPress &amp; files</a></li>
+<li><a href="#performance">Page performance</a></li>
+<li><a href="#rag">Why RAG?</a></li>
+<li><a href="#pdf">PDF extraction</a></li>
+<li><a href="#cloud">Cloud architecture</a></li>
+<li><a href="#ranking">Ranking results</a></li>
+<li><a href="#costs">Costs</a></li>
+</ul>
+</aside>
+<article class="article-content"><p>FLACSO Argentina had a fairly unusual problem for a website dedicated to educational resources. You could know that a publication was there, have a pretty good idea of what it was about and still have a hard time finding it.</p>
+<p>By the time I got involved, the WordPress installation had become bloated and poorly configured. There was a lot of very good material on comprehensive sexuality education (EIS/ESI in Spanish) buried in there. If you were a teacher looking for something to use in class, it helped considerably to know the title of the publication in advance.</p>
+<p>My first job was to figure out what they had, how to move it and how people were going to find it. Then, once we had it organized, we built an AI assistant.</p>
+<section class="content-card" id="migration"><h2>Taking the archive apart</h2>
+<p>I worked on the migration in Python. I exported the records to CSV so I could look at the collection as a whole. There’s something to be said for looking at an entire column of values side by side. You notice pretty quickly when you’ve been calling the same thing three different names for years.</p>
+<p>I also looked at how people across Latin America describe and classify material on sexuality education. Between that research and the data I had in front of me, I could start proposing new taxonomies. I had SEO in mind as well. How would someone looking for one of these publications describe it in a Google search?</p>
+<p>For each resource, we preserved the original URL and publication date, assigned the new taxonomy terms and improved the descriptions and SEO fields. I wrote a Python script that used AI to suggest terms, descriptions, SEO titles and meta descriptions. So by the time we started working on the assistant, I’d already been using AI on the project for a while.</p><p>I had to decide which discrepancies should stop the import. Two publications with the same title went on a list for review. Two rows trying to use the same URL slug were an error.</p><p>I made a dry run the default. I could correct the data, run the migration again and inspect the proposed changes before writing anything to WordPress.</p>
+</section>
+<section class="content-card" id="files"><h2>What goes in a resource file?</h2>
+<p>Take a teacher’s guide with a classroom activity for adolescents. Who’s the audience? The teacher who’s going to read the guide or the students who are going to do the activity?</p>
+<p>That’s the sort of discussion you get into when you’re designing a search form. And whatever you decide, the person entering the next resource needs to be able to make the same distinction.</p>
+<p>We gave subject, content type, subtype, audience, context and pedagogical use their own taxonomies in WordPress. We kept tags for additional keywords.</p>
+<figure class="eis-shot"><a href="/img/flacso-resource-library/search-form.png" aria-label="Open full-size image: Spanish resource search form with a keyword field and seven filters."><img src="/img/flacso-resource-library/search-form.png" alt="Spanish resource search form with a keyword field and seven filters." width="1436" height="411" loading="lazy" decoding="async"/></a><figcaption>A teacher can combine a keyword with an audience, a subject and a classroom use.</figcaption></figure>
+<p>We used Relevanssi for keyword search and Search &amp; Filter to narrow down the results. I wrote a plugin that integrates the filters into the archive and generates a resource file for each post. That’s the information panel you see on the page. It pulls the terms directly from WordPress.</p>
+<figure class="eis-shot"><a href="/img/flacso-resource-library/resource-file.png" aria-label="Open full-size image: Resource file for a report on gender and diversity, classified as supporting material for educators."><img src="/img/flacso-resource-library/resource-file.png" alt="Resource file for a report on gender and diversity, classified as supporting material for educators." width="933" height="453" loading="lazy" decoding="async"/></a><figcaption>The same terms appear on the resource page. Here’s how they look for a report on gender and diversity.</figcaption></figure>
+<figure class="flow"><div class="node"><b>Existing archive</b><small>Posts · metadata · PDF links</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><b>Python migration</b><small>Audit records, resolve duplicates and map terms</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node hub"><b>WordPress resource</b><small>One post with separate taxonomies</small></div><div aria-hidden="true" class="arrow">↓</div><div class="pair"><div class="node"><b>Archive filters</b><small>Find resources by combining terms</small></div><div class="node"><b>Resource file</b><small>Show the assigned terms on the page</small></div></div><figcaption>Fig. 1 — The filters and the resource file read the same WordPress terms. Editors maintain them in one place.</figcaption></figure><p>If an editor changes the intended audience, the search results change and so does the resource file. There’s a fairly mundane benefit to doing it this way. I can change the layout of every resource file on the site without touching a single publication.</p><p>With that alone, we already had a much better search experience. A teacher could find a guide by subject, audience and type of activity without knowing the title.</p>
+</section>
+<section class="content-card" id="performance"><h2>What the browser had to download</h2>
+<p>Here’s a GTmetrix comparison from October 2026. The number that got my attention was 376. That’s how many requests the browser made to load the old home page.</p>
+<div class="table-wrap"><table><caption>GTmetrix · Home page comparison</caption><thead><tr><th>Metric</th><th>Original</th><th>Rebuild</th></tr></thead><tbody><tr><td>Grade</td><td>F (47%)</td><td><strong>A (90%)</strong></td></tr><tr><td>Performance</td><td>27%</td><td><strong>88%</strong></td></tr><tr><td>Structure</td><td>78%</td><td><strong>92%</strong></td></tr><tr><td>Largest Contentful Paint</td><td>6.1 s</td><td><strong>1.8 s</strong></td></tr><tr><td>Total Blocking Time</td><td>1.9 s</td><td><strong>0 ms</strong></td></tr><tr><td>Cumulative Layout Shift</td><td>0.04</td><td><strong>0</strong></td></tr><tr><td>Page size</td><td>6.10 MB</td><td><strong>1.74 MB</strong></td></tr><tr><td>Requests</td><td>376</td><td><strong>27</strong></td></tr></tbody></table></div><p>Both runs used Chrome from Seattle, three minutes apart. These were different versions of the home page, with different content, so I can’t tell you how many milliseconds a particular plugin cost us. I can tell you that the replacement page transferred 4.36 MB less and made 349 fewer requests. That’s quite a bit to download before you’ve even opened your first PDF.</p>
+</section>
+<section class="content-card" id="rag"><h2>You might have thought RAG was dead</h2>
+<p>I’ve read a few variations of that lately, usually in a discussion about how much text you can fit into a model’s context window. In the meantime, I had a rather good use for it.</p>
+<p>Suppose I ask for a guide for secondary school teachers. The resource file and the description may be enough to recommend one. Now suppose I ask what the authors suggest doing in the first class. At this point it would be useful to have read the guide.</p>
+<figure class="eis-shot"><a href="/img/flacso-resource-library/assistant-start.png" aria-label="Open full-size image: Spanish AI assistant with a question field and three suggested starting points."><img src="/img/flacso-resource-library/assistant-start.png" alt="Spanish AI assistant with a question field and three suggested starting points." width="1311" height="375" loading="lazy" decoding="async"/></a><figcaption>Readers can ask their own question or start with a classroom activity, a reading list or a concept they want explained.</figcaption></figure>
+<p>This is where I used retrieval-augmented generation (RAG). When somebody asks a question in Spanish, the application searches the catalogue and the publications, then sends the model the relevant passages. I kept track of which information came from the WordPress description and which came from the PDF. I’m happy to recommend a guide based on its description. If I’m going to tell you what the authors wrote on page 48, I’d like you to be able to click through and check.</p>
+<figure class="eis-shot"><a href="/img/flacso-resource-library/assistant-conversation.png" aria-label="Open full-size image: Assistant recommending readings about consent for adolescents, with three citations and a follow-up field."><img src="/img/flacso-resource-library/assistant-conversation.png" alt="Assistant recommending readings about consent for adolescents, with three citations and a follow-up field." width="1311" height="1173" loading="lazy" decoding="async"/></a><figcaption>The first recommendation links to page 162 of the PDF. Readers can open the passage before deciding whether to use it in class.</figcaption></figure>
+<p>Even if I could fit an entire book into the model’s context window, I’d still have to decide which book to send it. And if I’d already found the two paragraphs that explain the activity, I had very little interest in paying to send the rest of the book every time somebody asked about it.</p>
+</section>
+<section class="content-card" id="pdf"><h2>Getting from a PDF to a page</h2>
+<p>Try copying a paragraph from a PDF laid out in two columns and pasting it into a text editor. Halfway through a sentence you may find yourself reading about something else entirely. A few lines later, your original sentence continues.</p>
+<p>All the words are there. You can even search for them.</p>
+<p>I used the positions of text blocks to reconstruct the reading order and looked for recurring headers and footers. The extraction code checks each page separately to decide whether it needs optical character recognition (OCR). A perfectly readable introduction can be followed by twenty scanned pages. Sometimes the only text you can extract directly from a page is its number.</p>
+<p>I kept the position of each passage in the PDF. Anyone who’s tried to get to page 15 of a publication with a cover, an index and a few unnumbered introductory pages will appreciate the difference between the number printed on the page and the one you need for the link.</p>
+</section>
+<section class="content-card" id="cloud"><h2>Where the pieces run</h2>
+<p>I wanted the editorial work to stay in WordPress. Asking someone to upload a publication there and then go somewhere else to make it available to the chat seemed like a fairly reliable way of ending up with two different libraries.</p>
+<p>I split the work into two paths. Processing a newly uploaded book can take time. Someone asking a question about a book we’ve already processed shouldn’t have to wait for any of that work to happen again.</p>
+<figure class="flow"><div class="lane">01 / When a resource changes</div><div class="node"><b>WordPress</b><small>Resource metadata and linked PDF</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node hub"><b>Google Cloud Run · Ingestion job</b><small>Check the file hash, extract new content and request embeddings from OpenAI</small></div><div aria-hidden="true" class="arrow">↓</div><div class="node"><b>Supabase · PostgreSQL</b><small>Catalogue, passages, PDF page numbers and vectors</small></div><div class="lane">02 / When a reader asks a question</div><div class="node"><b>WordPress chat plugin</b><small>Browser → WordPress server</small></div><div aria-hidden="true" class="arrow">↕</div><div class="node hub"><b>Google Cloud Run · Python API</b><small>Coordinate search, select passages and return citations</small></div><div aria-hidden="true" class="arrow">↕</div><div class="pair"><div class="node"><b>Supabase · PostgreSQL</b><small>Filter and rank resources and passages</small></div><div class="node"><b>OpenAI</b><small>Embed the question and generate a reply from selected passages</small></div></div><figcaption>Fig. 2 — Both paths use the same database. The reader can follow a citation back to the original PDF.</figcaption></figure><p>The chat plugin sends questions through the WordPress server to a Python API on Google Cloud Run. That keeps the service credentials out of the browser. A separate Cloud Run job handles ingestion, so the chat API can search the existing index while a new document is being processed.</p>
+<p>I used PostgreSQL on Supabase for the catalogue, the passages and their embeddings. An embedding represents a piece of text as a list of numbers. It lets me look for a passage that expresses the same idea as the question, even when the author and the reader use different words. I used OpenAI to generate the embeddings and draft the replies.</p><p>Keeping the data together meant I could apply an audience filter and search for similar passages in the same database. If a teacher explicitly asks for a guide, I don’t want a very good match from a newsletter to quietly override that choice.</p>
+<p>One detail I particularly like is what happens when an editor corrects a resource file. The ingestion job checks the PDF’s hash and the embedding model against the existing index. If we’ve already indexed that PDF with the same model, we can reuse the result. Changing a category is a pretty poor excuse for processing a book all over again.</p>
+</section>
+<section class="content-card" id="ranking"><h2>A book and a two-page guide</h2>
+<p>There was one more problem. A book might mention a subject on twenty different pages. A two-page teaching guide might have exactly the activity you need. How many votes should the book get?</p>
+<p>I used PostgreSQL’s full-text search in Spanish for keyword matches and embeddings to find passages that use different words to express a similar idea. I also searched the catalogue separately, giving a match in the title more weight than a mention in the description.</p>
+<p>Each search gives me an ordered list. I combine them using a variation of reciprocal rank fusion, which assigns points according to a result’s position in each list.</p>
+<p>Here’s a simplified example of what one of those lists might look like.</p>
+<div class="table-wrap"><table aria-label="Example search matches"><thead><tr><th>Match</th><th>Publication</th><th>PDF page</th></tr></thead><tbody><tr><td>1</td><td>Book</td><td>32</td></tr><tr><td>2</td><td>Book</td><td>48</td></tr><tr><td>3</td><td>Book</td><td>51</td></tr><tr><td>4</td><td>Teaching guide</td><td>2</td></tr></tbody></table></div><p>For the purpose of ranking publications, the book is first and the guide is second. The other two matches in the book don’t give it extra points, and they don’t push the guide down to fourth place either.</p>
+<p>If the book also shows up in a separate search of the catalogue, that does count in its favor. I keep a separate ranking of the passages so I can still use page 48 if it happens to contain the explanation I’m looking for.</p>
+<p>The guide can still lose. I’m fine with that. I just didn’t want to give the book a head start for being a book.</p>
+</section>
+<section class="content-card" id="costs"><h2>What does a conversation cost?</h2>
+<p>I wanted to know what a conversation would cost. Pricing the first question alone leaves out exchanges like “And which of those would you use with a younger group?” By then the application needs enough of the previous conversation to know what “those” refers to.</p>
+<p>In a small pilot benchmark I ran eight conversations of five turns each. Based on the recorded model usage, the average came to about US$0.0045 per conversation. At the same mix of questions and response lengths, 1,000 similar conversations would come to roughly US$4.45 in model calls.</p>
+<p>That’s an extrapolation from 40 turns, not a monthly bill. It excludes hosting, the database, the initial processing of the collection and the work involved in maintaining it. A different model, longer conversations or a change in pricing would change the calculation.</p>
+<p>For each question, I limit the passages sent to the model and remove duplicate page matches. Between requests, the Cloud Run API can scale down to zero. The trade-off is that the first person back may have to wait for an instance to start.</p><p>Suppose there’s enough money left in the monthly budget for one more request and two people ask a question at the same time. I handle that in PostgreSQL. The API locks the monthly usage record while it checks the balance and reserves an amount for the request. The next request sees what’s already been spent and what’s been set aside. When the first request finishes, the API replaces the reservation with the actual cost.</p>
+<p>If the assistant reaches its monthly limit, the ordinary WordPress search still works. If I know I want a guide for teachers on a particular subject, I’m perfectly happy to select a couple of filters and browse the resource files. That search doesn’t make a single call to a language model.</p>
+<p>If I’m halfway through preparing a class and I remember reading an activity somewhere, but can’t for the life of me remember the name of the publication, that’s when I’d open the chat. And the part of the response I’d click on is the page number.</p>
+</section></article>
+</div>
+<section class="block"><div class="section-title"><h2>Related posts</h2><a href="/blog.html">All posts →</a></div><a class="row" href="/posts/bluesky-feeds.html"><span class="micro">EN</span><span>Bluesky Custom Feeds</span><span></span><span aria-hidden="true">→</span></a><a class="row" href="/posts/projects-of-humanity.html"><span class="micro">EN</span><span>Building Projects of Humanity: What I Learned as a Co-Founder</span><span></span><span aria-hidden="true">→</span></a></section></main>
+<footer class="wrap" id="contact"><div><span class="micro">Contact</span><a class="email" href="mailto:salesforceadrian@gmail.com">salesforceadrian@gmail.com</a></div><div class="social"><a href="https://linkedin.com/in/adrian-barrera">LinkedIn ↗</a><a href="https://github.com/djpeluca">GitHub ↗</a><a href="https://www.imdb.com/name/nm6859625/">IMDb ↗</a></div></footer>
+</body>
+</html>
